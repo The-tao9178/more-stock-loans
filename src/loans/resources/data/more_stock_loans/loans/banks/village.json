@@ -1,0 +1,12 @@
+{
+  "name": "gui.more_stock_loans.bank.village",
+  "rate_per_day": 0.003,
+  "late_rate_per_day": 0.01,
+  "term_days": 60,
+  "min_amount": 200,
+  "max_amount": 20000,
+  "max_active": 1,
+  "grace_days": 5,
+  "liquidation_on_default": false,
+  "mode": "bullet"
+}

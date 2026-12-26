@@ -1,0 +1,12 @@
+{
+  "name": "gui.more_stock_loans.bank.city",
+  "rate_per_day": 0.008,
+  "late_rate_per_day": 0.02,
+  "term_days": 30,
+  "min_amount": 500,
+  "max_amount": 50000,
+  "max_active": 2,
+  "grace_days": 3,
+  "liquidation_on_default": false,
+  "mode": "daily"
+}

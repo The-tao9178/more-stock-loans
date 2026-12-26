@@ -1,0 +1,12 @@
+{
+  "name": "gui.more_stock_loans.bank.fast",
+  "rate_per_day": 0.03,
+  "late_rate_per_day": 0.05,
+  "term_days": 7,
+  "min_amount": 100,
+  "max_amount": 5000,
+  "max_active": 1,
+  "grace_days": 1,
+  "liquidation_on_default": true,
+  "mode": "bullet"
+}

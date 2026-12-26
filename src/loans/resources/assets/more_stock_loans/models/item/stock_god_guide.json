@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "more_stock_loans:item/stock_god_guide"
+  }
+}
