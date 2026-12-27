@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "more_stock_loans:stock_god_guide"
+    },
+    "title": {
+      "translate": "advancement.more_stock_loans.all_market.title"
+    },
+    "description": {
+      "translate": "advancement.more_stock_loans.all_market.description"
+    },
+    "frame": "challenge",
+    "background": "more_stock_loans:textures/gui/advancement_bg.png",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "unlocked": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

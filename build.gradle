@@ -1,42 +1,73 @@
-plugins {
-    id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.143'
-}
-version = mod_version
-group = mod_group_id
-base { archivesName = archives_name }
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
-
-// 本仓库只放附属模组「更多炒股：贷款与热点」（modid = more_stock_loans）的源码与资源，
-// 约定目录是 src/loans/java 和 src/loans/resources，这里直接把它当主源码集用。
-sourceSets {
-    main {
-        java { srcDirs = ['src/loans/java'] }
-        resources { srcDirs = ['src/loans/resources'] }
+buildscript {
+    repositories {
+        mavenCentral()
+    }
+    dependencies {
+        // 生成 Mixin refmap 的 Gradle 插件（和 Forge 1.20.1 自带的 Mixin 0.8.5 配套）
+        classpath 'org.spongepowered:mixingradle:0.7.38'
     }
 }
 
-neoForge {
-    version = project.neo_version
-    runs { client { client() }; server { server(); programArgument '--nogui' } }
-    mods { "${mod_id}" { sourceSet(sourceSets.main) } }
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
 }
 
-// 编译期依赖，都不会被打进附属的 jar：
-// - libs/shared_stock_exchange-1.0.0-r66.jar：已发布的主模组成品 jar，附属要引用它的类、
-//   还要往它的界面里加东西（Mixin）；运行时由玩家自己装的那份主模组提供。
-// - libs/mcphone-api-stub.jar：MCphone 的公开接口桩，运行时由玩家装着的 MCphone 提供真身。
+apply plugin: 'org.spongepowered.mixin'
+
+version = '1.0.0-r75'
+group = 'cn.blockforge.generated.morestockloans'
+base { archivesName = 'more-stock-loans' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+}
+
+repositories {
+    maven { name = 'MinecraftForge'; url = 'https://maven.minecraftforge.net/' }
+    mavenCentral()
+}
+
+// 编译期依赖，都不打进本模组的 jar：
+// - libs/shared_stock_exchange-1.0.0-r11.jar：1.20.1 Forge 的主模组成品，运行时由玩家装的那份提供。
+// - libs/mcphone-api-stub.jar：MCphone 1.20.1-forge 的公开接口桩，运行时由玩家装着的 MCphone 提供真身。
 dependencies {
-    compileOnly files('libs/shared_stock_exchange-1.0.0-r66.jar')
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.0'
+    compileOnly files('libs/shared_stock_exchange-1.0.0-r11.jar')
     compileOnly files('libs/mcphone-api-stub.jar')
+    // Mixin 注解处理器：给 @Inject/@Redirect 里的原版方法名生成 SRG 映射（refmap）
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+mixin {
+    add sourceSets.main, 'more_stock_loans.refmap.json'
+    config 'more_stock_loans.mixins.json'
 }
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
 processResources {
-    def props = [minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
-                 neo_version: neo_version, loader_version_range: loader_version_range,
-                 mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version]
+    def props = [mod_id: 'more_stock_loans', mod_name: '更多炒股：贷款与热点', mod_version: project.version,
+                 minecraft_version: '1.20.1', forge_version: '47.4.0']
     inputs.properties props
     filteringCharset = 'UTF-8'
-    filesMatching('META-INF/neoforge.mods.toml') { expand props }
+    filesMatching('META-INF/mods.toml') { expand props }
+}
+
+// Forge 1.20.1 通过 jar 清单里的 MixinConfigs 找到混入配置；配置本身放在 resources 里。
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes(
+            'Specification-Title': 'more_stock_loans',
+            'Specification-Vendor': 'AutoMods',
+            'Specification-Version': '1',
+            'Implementation-Title': project.name,
+            'Implementation-Version': project.version,
+            'Implementation-Vendor': 'AutoMods',
+            'MixinConfigs': 'more_stock_loans.mixins.json'
+        )
+    }
+    finalizedBy 'reobfJar'
 }

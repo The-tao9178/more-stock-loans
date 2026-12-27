@@ -1,0 +1,33 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "cn.blockforge.generated.morestockloans.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "MarketManagerMixin",
+    "MarketManagerPortfolioMixin",
+    "MarketDataMixin",
+    "MarketDataDynamicMixin",
+    "MarketManagerRulesMixin",
+    "MarketManagerTradeMixin",
+    "MarketMathMixin",
+    "StocksMixin",
+    "MarketCacheMixin",
+    "MarketDriftMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  },
+  "client": [
+    "UiPanelScreenMetricsMixin",
+    "MarketScreenMixin",
+    "SettingsScreenMixin",
+    "ChartStepsMixin",
+    "StockDetailScreenMixin",
+    "StockIconsMixin",
+    "StockAppPageMixin",
+    "ScreenSwitchMixin",
+    "UiPanelScreenScrollMixin",
+    "AbstractButtonClipMixin"
+  ]
+}
