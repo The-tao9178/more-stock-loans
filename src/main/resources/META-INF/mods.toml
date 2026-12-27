@@ -1,0 +1,49 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="AutoMods"
+logoFile="logo.png"
+description='''共享证券交易所（shared_stock_exchange）的附属模组：银行借贷、玩家之间的借贷合同、按游戏日计息、到期自动扣款、逾期与违约惩罚。现金仍然是主模组那本账（等价交换的 EMC），这里不另开负债账本。另有「股市热点」系统：203 条随机事件驱动股价、公司会换 CEO，事件会登上报纸并留档；装了 MCphone 还能在手机应用商店下载报纸 App。'''
+
+# 没有主模组就不加载：主模组是唯一真相源（钱包 + 负债），附属只做贷款的合同与生命周期。
+[[dependencies.${mod_id}]]
+modId="shared_stock_exchange"
+mandatory=true
+versionRange="*"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1]"
+ordering="NONE"
+side="BOTH"
+
+# 等价交换（ProjectE）：主模组的现金就是它面板里的 EMC，可装可不装（不装时主模组用自己的测试钱包）。
+[[dependencies.${mod_id}]]
+modId="projecte"
+mandatory=false
+versionRange="*"
+ordering="AFTER"
+side="BOTH"
+
+# MCphone：软联动，只是多一个手机 App 入口，没装照样能用贷款终端。
+[[dependencies.${mod_id}]]
+modId="mcphone"
+mandatory=false
+versionRange="*"
+ordering="AFTER"
+side="CLIENT"
