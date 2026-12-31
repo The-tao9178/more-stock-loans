@@ -1,3 +1,7 @@
+<p align="center">
+  <b>简体中文</b> | <a href="./README_en.md">English</a> | <a href="./README_zh-TW.md">繁體中文</a>
+</p>
+
 # 更多炒股：贷款与热点（Shared Stock Exchange 附属）
 
 一个 Minecraft Java 版（NeoForge 1.21.1）的附属模组，模组 ID `more_stock_loans`，要配合主模组 **共享证券交易所**（`shared_stock_exchange`）一起用。
